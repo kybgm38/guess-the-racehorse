@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f5ef">
+  <title>赛马猜猜呗</title>
+  <link rel="stylesheet" href="game.css">
+  <link rel="preload" as="image" href="assets/racehorse-start.webp">
+  <script defer src="data/race-data.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="wordmark"><span class="horse-mark" aria-hidden="true">♞</span> 一级赛猜马</div>
+      <a class="help-link" href="#rules"><span class="help-mark" aria-hidden="true">?</span> 玩法说明</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="hero">
+      <div class="hero-copy">
+        <h1>赛马猜猜呗</h1>
+        <p>根据性别、战绩和参赛年份的线索，猜出那匹神秘赛驹。</p>
+      </div>
+    </div>
+
+    <div class="layout">
+      <div class="play-area">
+        <section id="setup" class="card" aria-labelledby="setupTitle">
+          <h2 id="setupTitle" tabindex="-1">赛前设置</h2>
+          <p class="card-copy">设定参赛年份、猜测次数和一级胜场门槛。</p>
+          <form id="setupForm" novalidate>
+            <p id="datasetStatus" class="dataset-status" role="status">正在读取本地题库…</p>
+
+            <div class="fields">
+              <label class="field difficulty-field">难度
+                <select id="difficulty">
+                  <option value="normal">普通 · 完整题库</option>
+                  <option value="easy">简单 · 赛马娘登场角色</option>
+                </select>
+              </label>
+              <label class="field">起始年份<input type="number" id="startYear" value="1990" inputmode="numeric" required></label>
+              <label class="field">结束年份<input type="number" id="endYear" value="2025" inputmode="numeric" required></label>
+              <label class="field">最大猜测次数<input type="number" id="maxGuesses" value="6" min="1" inputmode="numeric" required></label>
+              <label class="field">最少一级胜场<input type="number" id="minG1Wins" value="1" min="1" inputmode="numeric" required></label>
+            </div>
+
+            <button id="startGame" class="button start-button" type="submit" disabled>开始游戏 <span aria-hidden="true">→</span></button>
+            <p id="setupFeedback" class="feedback" role="alert"></p>
+          </form>
+        </section>
+
+        <section id="game" class="card" aria-labelledby="gameTitle" hidden>
+          <div class="turn-header">
+            <div>
+              <h2 id="gameTitle">猜一匹赛驹</h2>
+              <p id="roundRange" class="card-copy"></p>
+            </div>
+            <p class="turn-count" role="status">剩余 <strong id="guessesLeft"></strong> 次</p>
+          </div>
+          <progress id="attemptMeter" class="attempt-meter" aria-label="剩余猜测次数"></progress>
+          <form id="guessForm" class="guess-form">
+            <label class="field">赛驹名称
+              <input id="horseInput" type="text" list="horseList" placeholder="中、日、英马名" autocomplete="off" aria-describedby="guessFeedback">
+            </label>
+            <datalist id="horseList"></datalist>
+            <button id="submitGuess" class="button" type="submit">提交猜测 <span aria-hidden="true">→</span></button>
+          </form>
+          <p id="guessFeedback" class="feedback" role="alert"></p>
+        </section>
+
+        <section id="ended" class="card end-card" aria-labelledby="resultMessage" hidden>
+          <div id="resultEffects" class="result-effects" aria-hidden="true"></div>
+          <div class="result-heading">
+            <span id="resultEmblem" class="result-emblem" aria-hidden="true" hidden></span>
+            <div>
+              <h2 id="resultMessage" aria-describedby="resultTurns resultNote" tabindex="-1"></h2>
+              <p id="resultTurns" class="result-turns" hidden></p>
+            </div>
+          </div>
+          <p id="resultNote" class="result-note" hidden></p>
+          <div class="race-legend" aria-hidden="true">
+            <span>你的赛驹</span>
+            <span>对手</span>
+          </div>
+          <div id="raceReplay" class="race-replay" aria-hidden="true">
+            <div class="race-curve"></div>
+            <div class="race-gate race-gate-back">
+              <span class="gate-truss"></span>
+              <span class="gate-divider gate-divider-middle"></span>
+              <span class="gate-divider gate-divider-inner"></span>
+              <span class="gate-divider gate-divider-far"></span>
+            </div>
+            <div class="race-gate">
+              <div class="gate-stalls">
+                <div class="gate-stall">
+                  <span class="gate-door gate-door-left"></span>
+                  <span class="gate-door gate-door-right"></span>
+                </div>
+                <div class="gate-stall">
+                  <span class="gate-door gate-door-left"></span>
+                  <span class="gate-door gate-door-right"></span>
+                </div>
+                <div class="gate-stall">
+                  <span class="gate-door gate-door-left"></span>
+                  <span class="gate-door gate-door-right"></span>
+                </div>
+              </div>
+            </div>
+            <div class="race-gate race-gate-foreground">
+              <span class="gate-divider gate-divider-near"></span>
+            </div>
+            <div class="race-finish">
+              <span class="finish-post"></span>
+              <span class="race-flag"></span>
+            </div>
+            <div class="race-horse race-rival race-rival-near">
+              <span class="horse-sprite"></span>
+            </div>
+            <div class="race-horse race-rival race-rival-far">
+              <span class="horse-sprite"></span>
+            </div>
+            <div class="race-horse race-runner">
+              <span class="horse-sprite"></span>
+            </div>
+          </div>
+          <p id="answerPending" class="card-copy answer-pending" role="status" hidden>赛后揭晓答案…</p>
+          <section id="answerProfile" class="answer-profile" aria-labelledby="answerName" hidden>
+            <p class="card-copy answer-label">本局答案</p>
+            <h3 id="answerName" class="answer"></h3>
+            <p id="answerNames" class="card-copy answer-names" hidden></p>
+            <dl class="answer-stats">
+              <div><dt>性别</dt><dd id="answerGender"></dd></div>
+              <div><dt>一级胜场</dt><dd id="answerG1Wins"></dd></div>
+              <div><dt>最低单胜赔率</dt><dd id="answerMinOdds"></dd></div>
+              <div><dt>参赛年份</dt><dd id="answerYears"></dd></div>
+            </dl>
+            <details id="answerDetails" class="answer-details">
+              <summary>查看骑手、马主和赛事</summary>
+              <dl class="answer-connections">
+                <div><dt>骑手</dt><dd id="answerJockeys"></dd></div>
+                <div><dt>练马师</dt><dd id="answerTrainers"></dd></div>
+                <div><dt>马主</dt><dd id="answerOwners"></dd></div>
+                <div><dt>胜出赛场</dt><dd id="answerTracks"></dd></div>
+              </dl>
+              <h4 class="answer-races-title">参赛记录</h4>
+              <ul id="answerRaces" class="answer-races"></ul>
+            </details>
+          </section>
+          <button id="restartGame" class="button" type="button">重新开始 <span aria-hidden="true">↻</span></button>
+        </section>
+      </div>
+
+      <aside id="rules" class="card rules" aria-labelledby="rulesTitle" tabindex="-1">
+        <h2 id="rulesTitle">玩法说明</h2>
+        <ol>
+          <li><strong>选一匹赛驹。</strong> 输入马名或从候选中选择。</li>
+          <li><strong>对照线索。</strong> 用战绩、属性与同场比赛缩小范围。</li>
+          <li><strong>猜中神秘赛驹。</strong> 每次有效猜测消耗一次机会。</li>
+        </ol>
+        <div class="legend">
+          <h3>线索颜色</h3>
+          <div class="legend-grid">
+            <span class="clue match"><span class="clue-symbol" aria-hidden="true">✓</span> 相同或很接近</span>
+            <span class="clue near"><span class="clue-symbol" aria-hidden="true">≈</span> 接近</span>
+            <span class="clue higher"><span class="clue-symbol" aria-hidden="true">↑</span> 答案更高 / 更晚</span>
+            <span class="clue lower"><span class="clue-symbol" aria-hidden="true">↓</span> 答案更低 / 更早</span>
+          </div>
+        </div>
+      </aside>
+
+      <section id="result" class="card history" aria-labelledby="historyTitle" hidden>
+        <div class="history-header">
+          <h2 id="historyTitle">猜测记录</h2>
+          <p id="historySummary" class="card-copy" role="status">还没有猜测</p>
+        </div>
+        <p id="emptyHistory" class="empty-history">提交第一次猜测后，这里会显示它与答案的线索对比。</p>
+        <div id="tableWrap" class="table-wrap" hidden>
+          <table id="guessTable" class="guess-table" aria-labelledby="historyTitle" role="table">
+            <colgroup>
+              <col style="width:13%"><col style="width:7%"><col style="width:10%"><col style="width:10%">
+              <col style="width:13%"><col style="width:29%"><col style="width:18%">
+            </colgroup>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">马名</th>
+                <th scope="col" role="columnheader">性别</th>
+                <th scope="col" role="columnheader">一级胜场</th>
+                <th scope="col" role="columnheader">最低赔率</th>
+                <th scope="col" role="columnheader">参赛年份</th>
+                <th scope="col" role="columnheader">赛驹特征</th>
+                <th scope="col" role="columnheader">同场比赛</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody" role="rowgroup"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+
+</body>
+</html>
