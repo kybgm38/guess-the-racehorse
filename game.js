@@ -74,7 +74,7 @@ function loadLocalDataset() {
   } catch (error) {
     console.warn("未能读取本地题库", error);
     datasetStatus.dataset.state = "error";
-    datasetStatus.textContent = "本地题库未能加载。请双击「更新网页数据.cmd」生成题库，再刷新页面。";
+    datasetStatus.textContent = "本地题库未能加载。请双击「update-race-data.cmd」生成题库，再刷新页面。";
   }
 }
 

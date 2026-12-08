@@ -14,9 +14,9 @@
 
 ## 更新题库
 
-1. 在离线项目中更新并保存 `data/赛马一级赛事三语数据.xlsx`。
-2. 双击离线项目里的 `更新网页数据.cmd`，重新生成 `data/race-data.js`。
-3. 用生成的文件替换仓库里的 `data/race-data.js`，提交到 GitHub Pages 的发布分支。
+1. 更新并保存仓库中的 `data/赛马一级赛事三语数据.xlsx`。
+2. 在 Windows 下双击仓库根目录的 `update-race-data.cmd`，由 `generate-race-data.ps1` 重新生成 `data/race-data.js`。
+3. 刷新或重新打开 `index.html` 即可本地试玩。更新线上题库时，把工作簿和生成的题库提交到 GitHub Pages 的发布分支并推送。
 
 ## 许可证
 
