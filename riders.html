@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>骑手连线 · 一级赛猜马</title>
+  <link rel="stylesheet" href="duel.css">
+  <link rel="stylesheet" href="riders.css">
+  <script defer src="data/race-data.js"></script>
+  <script defer src="jockey-names.js"></script>
+  <script defer src="riders.js"></script>
+</head>
+<body>
+  <header><div class="wrap"><a href="index.html">♞　一级赛猜马</a><a href="index.html">← 返回猜马</a></div></header>
+  <main class="wrap">
+    <section class="banner">
+      <h1>骑手连线</h1>
+      <p>点选赛驹和骑手，还原同一场比赛的四组搭档。</p>
+    </section>
+    <p id="notice" role="alert">正在读取题库…</p>
+    <section id="board" hidden>
+      <div id="venue"></div>
+      <h2 id="race" tabindex="-1"></h2>
+      <div class="headings"><span>赛驹</span><span>骑手</span></div>
+      <div id="pairs"></div>
+      <p id="hint" role="status"></p>
+      <div id="review" hidden></div>
+      <div id="controls">
+        <button id="clear" disabled>清空连线</button>
+        <button id="submit" class="action" disabled>提交答案</button>
+      </div>
+      <button id="again" class="action" hidden>再来一局 ↻</button>
+    </section>
+  </main>
+</body>
+</html>
