@@ -128,6 +128,49 @@ function normalizeName(value) {
   return value.normalize("NFKC").trim().replace(/\s+/g, " ").toLowerCase();
 }
 
+// 赛果来源混用了全名、限长简称和全角首字母。按角色列出别名，避免按姓氏误合并。
+const jockeyAliases = new Map([
+  ["五十嵐冬", "五十嵐冬樹"],
+  ["浜中俊", "濱中俊"],
+  ["C.ルメ", "C.ルメール"],
+  ["ルメール", "C.ルメール"],
+  ["C.デム", "C.デムーロ"],
+  ["M.デム", "M.デムーロ"],
+  ["Mデムー", "M.デムーロ"],
+  ["D.レー", "D.レーン"],
+  ["レーン", "D.レーン"],
+  ["ムーア", "R.ムーア"],
+  ["J.モレ", "J.モレイラ"],
+  ["モレイラ", "J.モレイラ"],
+  ["O.ペリ", "O.ペリエ"],
+  ["ペリエ", "O.ペリエ"],
+  ["O.マー", "O.マーフィー"],
+  ["マーフィ", "O.マーフィー"],
+  ["リスポリ", "U.リスポリ"],
+  ["U.リス", "U.リスポリ"],
+  ["パートン", "Z.パートン"],
+  ["スミヨン", "C.スミヨン"],
+  ["エデリー", "P.エデリー"],
+  ["マクドナ", "J.マクドナルド"],
+  ["B.ムル", "ムルザバ"],
+  ["K.デザ", "デザーモ"]
+]);
+
+const trainerAliases = new Map([
+  ["二ノ宮敬", "二ノ宮敬宇"],
+  ["橋口弘次", "橋口弘次郎"],
+  ["二本柳俊", "二本柳俊夫"],
+  ["松山吉三", "松山吉三郎"],
+  ["田中朋次", "田中朋次郎"],
+  ["坂本栄三", "坂本栄三郎"],
+  ["[他] 栗田繁", "栗田繁"]
+]);
+
+function racePersonName(value, aliases) {
+  const name = firstText(value).normalize("NFKC").replace(/\s+/g, " ");
+  return aliases.get(name) ?? name;
+}
+
 function processHorseData(rows, profiles, events) {
   const validGenders = new Set(["牡", "牝", "セ"]);
   const horseMap = new Map();
@@ -192,12 +235,12 @@ function processHorseData(rows, profiles, events) {
     }
     const odds = Number.parseFloat(row["単勝"]);
     if (Number.isFinite(odds) && odds > 0) horse.minOdds = Math.min(horse.minOdds, odds);
-    const jockey = firstText(row["騎手"]);
+    const jockey = racePersonName(row["騎手"], jockeyAliases);
+    const trainer = racePersonName(row["調教師"], trainerAliases);
+    const owner = firstText(row["馬主"]);
     if (jockey) horse.jockeys.add(jockey);
-    for (const [value, target] of [[row["調教師"], horse.trainers], [row["馬主"], horse.owners]]) {
-      const text = firstText(value);
-      if (text) target.add(text);
-    }
+    if (trainer) horse.trainers.add(trainer);
+    if (owner) horse.owners.add(owner);
 
     const raceName = firstText(event?.["赛事（中文）"], row["赛事（中文）"], row["レース名"], event?.["赛事（日文）"], event?.["赛事（英文）"]);
     if (!raceName) continue;
