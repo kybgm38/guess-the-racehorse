@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>宿敌对决 · 一级赛猜马</title>
+  <link rel="stylesheet" href="duel.css">
+  <script defer src="data/race-data.js"></script>
+  <script defer src="duel.js"></script>
+</head>
+<body>
+  <header><div class="wrap"><a href="index.html">♞　一级赛猜马</a><a href="index.html">← 返回猜马</a></div></header>
+  <main class="wrap">
+    <section class="banner">
+      <h1>宿敌对决</h1>
+      <p>每局随机 5 轮，选出当场名次更靠前的赛驹。</p>
+    </section>
+    <div class="status"><strong id="round"></strong><div id="progress"></div><strong id="score"></strong></div>
+    <section id="play" hidden>
+      <div id="venue"></div>
+      <h2 id="race" tabindex="-1"></h2>
+      <div id="choices"></div>
+      <div id="feedback" role="status"></div>
+      <button id="next" class="action" hidden></button>
+      <details id="past" hidden><summary></summary><div id="meetings"></div></details>
+    </section>
+    <section id="finish" hidden>
+      <h2 id="result" tabindex="-1"></h2>
+      <div id="review"></div>
+      <button id="again" class="action">再来一局 ↻</button>
+    </section>
+    <p id="message" role="alert">正在读取本地题库…</p>
+    <noscript>请启用 JavaScript 后重新打开。</noscript>
+  </main>
+</body>
+</html>

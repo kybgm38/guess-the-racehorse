@@ -1,0 +1,60 @@
+:root { color-scheme: light; font-family: "Microsoft YaHei", system-ui, sans-serif; color: #16382d; background: #f5f5ee; }
+* { box-sizing: border-box; }
+body, h1, h2, p { margin: 0; }
+.wrap { width: min(880px, 94%); margin: auto; }
+header { background: #fffefa; border-bottom: 1px solid #dce3d9; }
+header .wrap, .status, .line { display: flex; align-items: center; justify-content: space-between; }
+header .wrap { height: 58px; }
+a { color: inherit; font-weight: bold; text-decoration: none; }
+a:last-child { font-size: 14px; }
+a:hover { text-decoration: underline; }
+main { padding: 22px 0 42px; text-align: center; }
+.banner { padding: 28px 5%; border-radius: 18px; text-align: left; color: white; background: linear-gradient(90deg,#092f26f5,#123d32bb 45%,#173f3305),url(assets/racecourse.webp) center 48% / cover; }
+h1 { font-size: clamp(32px,5vw,44px); letter-spacing: .08em; }
+.banner p { margin-top: 8px; font-size: 15px; }
+.status { margin: 20px 0; font-size: 14px; }
+#progress { display: flex; gap: 6px; }
+#progress span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #e2e6dd; font-weight: bold; }
+#progress .current { box-shadow: inset 0 0 0 2px #196044; background: white; }
+#progress .right, .action { background: #15563e; color: white; }
+#progress .wrong { color: #9a3827; background: #fadbd1; }
+#venue, small { color: #53665d; font-size: 14px; }
+h2 { margin: 4px 0 18px; font-size: clamp(24px,4vw,32px); outline: none; }
+#choices { position: relative; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+#choices::after { content: "VS"; position: absolute; left: 50%; top: 44%; transform: translate(-50%,-50%); border-radius: 50%; background: #19382d; color: #ffda93; border: 4px solid #f5f5ee; padding: 14px 11px; font: italic 900 22px/1 Georgia,serif; pointer-events: none; }
+button { cursor: pointer; font: inherit; color: inherit; border: none; }
+button:focus-visible { outline: 3px solid #227b59; outline-offset: 3px; }
+.horse { background: linear-gradient(#dceee1,#fffefa 72%); border: 2px solid #ccdfd1; border-radius: 20px; padding: 18px 10px; }
+.horse + .horse { background: linear-gradient(#f5e3c4,#fffefa 72%); border-color: #e6d6b7; }
+.art { display: block; margin: 0 auto 10px; width: min(80%,250px); aspect-ratio: 448/225; background: url(assets/racehorse.webp) center / contain no-repeat; filter: drop-shadow(0 9px 5px #34261326); }
+.horse + .horse .art { transform: scaleX(-1); filter: sepia(.65) saturate(1.6) drop-shadow(0 9px 5px #34261326); }
+.horse strong { display: block; font-size: clamp(18px,3vw,25px); overflow-wrap: anywhere; }
+small { display: block; min-height: 22px; margin: 4px 0 14px; overflow-wrap: anywhere; }
+.pick, .action { display: inline-block; padding: 10px 24px; border-radius: 24px; font-weight: bold; }
+.pick { background: #e2efe5; }
+.horse + .horse .pick { background: #faebcd; color: #75451c; }
+.horse:enabled:hover, #choices .winner { border-color: #19794f; }
+.horse:disabled { cursor: default; }
+#choices .winner .pick { background: #15563e; color: white; }
+#choices .miss { border-color: #ba5139; }
+#choices .miss .pick { color: #943c29; background: #fbe2dc; }
+#feedback { margin: 18px 0 12px; font-weight: bold; }
+.action { min-width: 190px; }
+.action:hover { background: #0c392a; }
+details, #review { margin: 20px 0; background: #fffefa; border-radius: 14px; font-size: 14px; }
+summary { cursor: pointer; padding: 14px; }
+.line { text-align: left; gap: 6px; padding: 14px; flex-wrap: wrap; border-bottom: 1px solid #e3e7dd; }
+.active { background: #dceee1; }
+[hidden] { display: none !important; }
+@media (max-width: 560px) {
+  .banner { padding: 18px; }
+  .banner p { font-size: 13px; max-width: 225px; }
+  #choices { gap: 8px; }
+  #choices::after { font-size: 15px; padding: 9px 6px; top: 27%; }
+  .horse { padding: 16px 5px; }
+  .pick { padding: 9px 8px; font-size: 13px; }
+  small { font-size: 12px; }
+  #progress { gap: 3px; }
+  #progress span { width: 22px; height: 22px; }
+  .status { font-size: 13px; }
+}
