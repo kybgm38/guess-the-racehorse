@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>谁执缰绳 · 一级赛猜马</title>
+  <link rel="stylesheet" href="duel.css">
+  <link rel="stylesheet" href="jockey.css">
+  <script defer src="data/race-data.js"></script>
+  <script defer src="jockey-names.js"></script>
+  <script defer src="jockey.js"></script>
+</head>
+<body>
+  <header><div class="wrap"><a href="index.html">♞　一级赛猜马</a><a href="index.html">← 返回猜马</a></div></header>
+  <main class="wrap">
+    <section class="banner">
+      <h1>谁执缰绳</h1>
+      <p>五轮挑战，找出分别骑这三匹马赢下所列比赛的骑手。</p>
+    </section>
+    <p id="notice" role="alert">正在读取题库…</p>
+    <section id="board" hidden>
+      <div class="status"><strong id="round"></strong><div id="progress"></div><strong id="score"></strong></div>
+      <section id="question">
+        <h2 tabindex="-1" id="prompt">三场胜利，哪位骑手？</h2>
+        <div id="wins"></div>
+        <div id="options"></div>
+      </section>
+      <p id="response" role="status"></p>
+      <div id="review" hidden></div>
+      <button class="action" id="next" hidden></button>
+    </section>
+  </main>
+</body>
+</html>
