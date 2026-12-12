@@ -192,7 +192,9 @@ function processHorseData(rows, profiles, events) {
     }
     const odds = Number.parseFloat(row["単勝"]);
     if (Number.isFinite(odds) && odds > 0) horse.minOdds = Math.min(horse.minOdds, odds);
-    for (const [value, target] of [[row["騎手"], horse.jockeys], [row["調教師"], horse.trainers], [row["馬主"], horse.owners]]) {
+    const jockey = firstText(row["騎手"]);
+    if (jockey) horse.jockeys.add(jockey);
+    for (const [value, target] of [[row["調教師"], horse.trainers], [row["馬主"], horse.owners]]) {
       const text = firstText(value);
       if (text) target.add(text);
     }
@@ -203,7 +205,8 @@ function processHorseData(rows, profiles, events) {
     const grade = firstText(row["当届级别"], event?.["当届级别"]);
     const raceId = eventId || `旧版:${date}:${track}:${raceName}`;
     if (horse.sharedRaces.has(raceId)) continue;
-    const won = Number(row["着順"]) === 1 && (!status || status === "正式名次")
+    const finishPosition = firstText(row["着順"]);
+    const won = Number(finishPosition) === 1 && (!status || status === "正式名次")
       && (!grade || LEVEL_ONE_GRADES.has(grade.normalize("NFKC").toUpperCase()));
     const race = {
       id: raceId,
@@ -212,6 +215,9 @@ function processHorseData(rows, profiles, events) {
       date,
       track,
       grade,
+      finishPosition,
+      status,
+      jockey,
       won
     };
     horse.sharedRaces.set(raceId, race);
@@ -409,6 +415,13 @@ function revealAnswerAfterRace() {
   Promise.allSettled(animations.map(animation => animation.finished)).then(reveal);
 }
 
+function formatRaceFinish(race) {
+  if (race.status && race.status !== "正式名次") return race.status;
+  const position = Number(race.finishPosition);
+  if (Number.isSafeInteger(position) && position > 0) return `第 ${position} 名`;
+  return race.finishPosition || "名次无记录";
+}
+
 function renderAnswer(horse) {
   const genderNames = { "牡": "牡马", "牝": "牝马", "セ": "骟马" };
   const fields = {
@@ -440,6 +453,10 @@ function renderAnswer(horse) {
       winner.textContent = "胜出";
       entry.append(winner);
     }
+    const result = document.createElement("div");
+    result.className = "answer-race-result";
+    result.textContent = `${formatRaceFinish(race)} · 骑师 ${race.jockey || "无记录"}`;
+    entry.append(result);
     races.append(entry);
   }
   document.getElementById("answerRaces").replaceChildren(races);
