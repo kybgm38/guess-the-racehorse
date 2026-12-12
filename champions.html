@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>冠军年表 · 一级赛猜马</title>
+  <link rel="stylesheet" href="duel.css">
+  <link rel="stylesheet" href="champions.css">
+  <script defer src="data/race-data.js"></script>
+  <script defer src="champions.js"></script>
+</head>
+<body>
+  <header><div class="wrap"><a href="index.html">♞　一级赛猜马</a><a href="index.html">← 返回猜马</a></div></header>
+  <main class="wrap">
+    <section class="banner">
+      <h1>冠军年表</h1>
+      <p>随机一项赛事，把连续五年的冠军填回对应年份。</p>
+    </section>
+    <p id="message" role="alert">正在读取题库…</p>
+    <section id="board" hidden>
+      <h2 id="series"></h2>
+      <p id="tip" role="status"></p>
+      <div id="years"></div>
+      <section id="pool">
+        <h3>冠军卡</h3>
+        <div id="cards"></div>
+      </section>
+      <button class="action" id="submit" disabled>提交答案</button>
+      <button class="action" id="again" hidden>再来一局 ↻</button>
+    </section>
+  </main>
+</body>
+</html>

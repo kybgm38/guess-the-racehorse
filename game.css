@@ -25,6 +25,8 @@ a { color: inherit; }
 .topbar-inner { display: flex; min-height: 67px; align-items: center; justify-content: space-between; gap: 12px; }
 .wordmark, .help-link { display: inline-flex; align-items: center; gap: 10px; }
 .wordmark { font-weight: 800; letter-spacing: .06em; }
+.topbar-inner { flex-wrap: wrap; gap: 4px; padding-block: 8px; }
+.topbar nav { display: flex; flex-wrap: wrap; gap: 8px; }
 .horse-mark {
   display: grid;
   width: 36px;
