@@ -1,0 +1,48 @@
+main.wrap { max-width: 780px; }
+.toolbar, #stats { display: flex; align-items: center; justify-content: space-between; }
+.toolbar { margin: 18px 0 12px; }
+select, #deal { font: inherit; font-weight: bold; font-size: 14px; color: inherit; }
+select { border: 1px solid #bdcfc2; border-radius: 10px; background: #fffefa; padding: 9px; }
+#deal { background: transparent; padding: 9px 0 9px 8px; }
+#stats { background: #e5ece2; padding: 10px 16px; border-radius: 10px; font-size: 14px; }
+#hint, #notice { margin: 12px 0; font-size: 15px; }
+.labels, #deck, .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.labels { margin: 0 0 8px; color: #496359; font-weight: bold; font-size: 14px; }
+.tile {
+  position: relative;
+  min-height: 84px;
+  padding: 12px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  color: #fbebbf;
+  background: repeating-linear-gradient(135deg,#ffffff06 0 2px,transparent 2px 8px), #164936;
+  box-shadow: inset 0 0 0 4px #ffffff12, 0 3px 0 #0d3225;
+  font-size: 30px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+  transition: background-color .15s, transform .15s;
+}
+.tile:nth-child(3n+2) { background-color: #284962; }
+.tile:nth-child(3n) { background-color: #664537; }
+.tile:enabled:hover { transform: translateY(-2px); }
+.tile.face { font-size: 17px; color: #16382d; background: #fffefa; border-color: #c7d7ca; box-shadow: 0 2px 0 #c7d7ca; }
+.tile.picked { background: #fff3cf; border-color: #c18b28; box-shadow: 0 2px 0 #c18b28; }
+.tile.pair { border-color: #287650; background: #daefde; box-shadow: 0 2px 0 #287650; }
+.tile.pair::before { content: "✓ "; color: #196040; }
+.tile.done { background: #e7ede4; color: #526a5b; border: 1px dashed #b1c5b6; box-shadow: none; cursor: default; font-size: 14px; }
+#collection { margin-top: 24px; }
+#collection h2 { font-size: 18px; margin-bottom: 10px; }
+.trio { padding: 12px 4px; background: #fffefa; border-bottom: 1px solid #dce6da; align-items: center; font-size: 15px; overflow-wrap: anywhere; }
+.trio :first-child { font-weight: bold; }
+@media (max-width: 560px) {
+  .labels, #deck, .trio { gap: 6px; }
+  .tile { padding: 5px; min-height: 77px; }
+  .tile.face, .trio, #hint { font-size: 13px; }
+  .tile.done { font-size: 12px; }
+  select, #deal, #stats { font-size: 13px; }
+  #stats { padding: 9px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tile.reveal { animation: turn .24s ease-out; }
+  @keyframes turn { from { transform: perspective(500px) rotateY(80deg); } }
+}

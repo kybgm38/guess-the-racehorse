@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>三语翻牌 · 一级赛猜马</title>
+  <link rel="stylesheet" href="duel.css">
+  <link rel="stylesheet" href="memory.css">
+  <script defer src="data/race-data.js"></script>
+  <script defer src="memory.js"></script>
+</head>
+<body>
+  <header><div class="wrap"><a href="index.html">♞　一级赛猜马</a><a href="index.html">← 返回猜马</a></div></header>
+  <main class="wrap">
+    <section class="banner">
+      <h1>三语翻牌</h1>
+      <p>每列选一张，集齐同一匹赛驹的三个名字。尝试次数越少越好。</p>
+    </section>
+    <p id="notice" role="alert">正在读取题库…</p>
+    <section id="game" hidden>
+      <div class="toolbar">
+        <select id="mode" aria-label="切换难度并重新发牌">
+          <option value="easy">入门 · 4 匹 · 中文常亮</option>
+          <option value="normal">标准 · 4 匹 · 全暗牌</option>
+          <option value="hard">挑战 · 6 匹 · 全暗牌</option>
+        </select>
+        <button id="deal">重新发牌 ↻</button>
+      </div>
+      <div id="stats"><strong id="count"></strong><span id="moves"></span><span id="streak"></span></div>
+      <p id="hint" role="status"></p>
+      <div id="table">
+        <div class="labels"><span>中文</span><span>日本語</span><span>English</span></div>
+        <div id="deck"></div>
+      </div>
+      <button id="again" class="action" hidden>再来一局 ↻</button>
+      <section id="collection" hidden>
+        <h2>已集齐的赛驹</h2>
+        <div id="matches"></div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
